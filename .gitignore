@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Virtual Environment
+.env/
+venv/
+ENV/
+env/
+
+# Model Checkpoints & Weights
+checkpoints/
+*.pt
+*.pth
+*.bin
+
+# Weights & Biases
+wandb/
+
+# Predictions & Generated Images (Generated at runtime)
+# predictions_vanilla/
+# predictions_attention/
+
+# Large Dataset Archives (Kaggle has Dakshina preloaded)
+dakshina_dataset_v1.0/**/*.tar*
+dakshina_dataset_v1.0/**/*.zip
+aksharantar_sampled/
+
+# OS specific
+.DS_Store
+Thumbs.db
