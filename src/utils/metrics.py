@@ -1,16 +1,11 @@
 from collections import Counter
 from ..dataset import PAD_IDX, EOS_IDX, SOS_IDX
 
-def compute_word_accuracy(preds, targets, tgt_vocab):
+
+def compute_word_accuracy(preds, targets, tgt_vocab=None):
     """
-    Computes exact whole-word match accuracy.
-    preds: [batch_size, pred_len] tensor or list of token lists
-    targets: [batch_size, tgt_len] tensor or list of token lists
-    
-    Returns:
-        accuracy: float percentage [0, 100]
-        correct_count: int
-        total_count: int
+    Computes exact whole-word match accuracy from token ID sequences.
+    Returns: (accuracy_pct, correct_count, total_count)
     """
     if hasattr(preds, 'tolist'):
         preds = preds.tolist()
@@ -21,19 +16,18 @@ def compute_word_accuracy(preds, targets, tgt_vocab):
     total = len(targets)
 
     for p, t in zip(preds, targets):
-        # Filter special tokens
         p_clean = []
         for x in p:
             if x == EOS_IDX:
                 break
-            if x not in [PAD_IDX, SOS_IDX]:
+            if x not in (PAD_IDX, SOS_IDX):
                 p_clean.append(x)
-                
+
         t_clean = []
         for x in t:
             if x == EOS_IDX:
                 break
-            if x not in [PAD_IDX, SOS_IDX]:
+            if x not in (PAD_IDX, SOS_IDX):
                 t_clean.append(x)
 
         if p_clean == t_clean:
@@ -43,10 +37,8 @@ def compute_word_accuracy(preds, targets, tgt_vocab):
     return acc, correct, total
 
 
-def compute_char_accuracy(preds, targets, tgt_vocab):
-    """
-    Computes character-level accuracy across sequences.
-    """
+def compute_char_accuracy(preds, targets, tgt_vocab=None):
+    """Computes positional character-level accuracy across sequences."""
     if hasattr(preds, 'tolist'):
         preds = preds.tolist()
     if hasattr(targets, 'tolist'):
@@ -86,13 +78,58 @@ def levenshtein_distance(s1, s2):
     return previous_row[-1]
 
 
+def compute_cer(targets, predictions):
+    """Computes Character Error Rate (CER %) = sum(edit_dist) / sum(len(target)) * 100."""
+    total_edits = 0
+    total_chars = 0
+    for tgt, pred in zip(targets, predictions):
+        total_edits += levenshtein_distance(tgt, pred)
+        total_chars += max(1, len(tgt))
+    return (total_edits / total_chars * 100.0) if total_chars > 0 else 0.0
+
+
+def compute_length_bucketed_accuracy(sources, targets, predictions):
+    """
+    Breaks down exact word accuracy by source word length:
+      - short:  len(src) <= 5
+      - medium: 6 <= len(src) <= 10
+      - long:   len(src) > 10
+    Essential for diagnosing fixed-vector bottlenecks vs. attention/Transformer/xLSTM.
+    """
+    buckets = {
+        "short_<=5": [0, 0],
+        "medium_6_10": [0, 0],
+        "long_>10": [0, 0],
+    }
+    for src, tgt, pred in zip(sources, targets, predictions):
+        L = len(src)
+        if L <= 5:
+            key = "short_<=5"
+        elif L <= 10:
+            key = "medium_6_10"
+        else:
+            key = "long_>10"
+        buckets[key][1] += 1
+        if tgt == pred:
+            buckets[key][0] += 1
+
+    result = {}
+    for key, (corr, tot) in buckets.items():
+        result[key] = {
+            "accuracy_pct": (corr / tot * 100.0) if tot > 0 else 0.0,
+            "correct": corr,
+            "total": tot,
+        }
+    return result
+
+
 def analyze_errors(sources, targets, predictions):
     """
-    Analyzes error categories between target Hindi words and predicted Hindi words:
-    - Vowel length errors (e.g. ि vs ी, ु vs ू)
-    - Nasalization errors (ं vs ँ)
-    - Single vs double consonant errors
-    - General edit distance statistics
+    Analyzes error categories between target native words and predicted native words:
+    - Vowel length/matra errors (Devanagari)
+    - Nasalization errors (anusvara)
+    - Over-/under-generation & substitution
+    - Mean edit distance, CER, and length-bucketed accuracy
     """
     hindi_vowels_short_long = [
         ('ि', 'ी'),
@@ -101,7 +138,7 @@ def analyze_errors(sources, targets, predictions):
         ('ो', 'ौ'),
         ('ा', '')
     ]
-    
+
     error_types = Counter()
     total_samples = len(targets)
     exact_correct = 0
@@ -114,7 +151,6 @@ def analyze_errors(sources, targets, predictions):
             exact_correct += 1
             continue
 
-        # Check for vowel length confusion
         has_vowel_error = False
         for v1, v2 in hindi_vowels_short_long:
             if (v1 in tgt and v2 in pred) or (v2 in tgt and v1 in pred):
@@ -123,11 +159,9 @@ def analyze_errors(sources, targets, predictions):
         if has_vowel_error:
             error_types['vowel_length_or_matra'] += 1
 
-        # Check for nasalization error
         if ('ं' in tgt and 'ं' not in pred) or ('ं' not in tgt and 'ं' in pred):
             error_types['nasalization_anusvara'] += 1
 
-        # Check for length difference
         if len(pred) > len(tgt):
             error_types['over_generation'] += 1
         elif len(pred) < len(tgt):
@@ -139,6 +173,8 @@ def analyze_errors(sources, targets, predictions):
         'total_samples': total_samples,
         'exact_correct': exact_correct,
         'word_accuracy_pct': (exact_correct / total_samples * 100.0) if total_samples > 0 else 0.0,
+        'cer_pct': compute_cer(targets, predictions),
         'mean_edit_distance': sum(edit_distances) / len(edit_distances) if edit_distances else 0.0,
-        'error_breakdown': dict(error_types)
+        'length_buckets': compute_length_bucketed_accuracy(sources, targets, predictions),
+        'error_breakdown': dict(error_types),
     }

@@ -20,20 +20,26 @@ An end-to-end, modular Sequence-to-Sequence (Seq2Seq) neural transliteration sys
 ```text
 DA6401_A3/
 ├── dakshina_dataset_v1.0/         # Google Dakshina dataset (Hindi lexicons)
-├── src/                           # Clean modular PyTorch library
-│   ├── dataset.py                 # Character vocabulary builder, dynamic padding, collate_fn
+├── aksharantar_sampled/           # AI4Bharat Aksharantar dataset (19+ Indic languages)
+├── src/                           # Clean modular PyTorch library (CUDA & AMD ROCm ready)
+│   ├── dataset.py                 # CharVocab, Dakshina TSV & multilingual Aksharantar CSV loaders
 │   ├── models/
 │   │   ├── encoder.py             # Multi-layer RNN/GRU/LSTM (Uni & Bidirectional)
 │   │   ├── attention.py           # Bahdanau (Additive) & Luong (Multiplicative) heads
-│   │   ├── decoder.py             # Unified decoder (Vanilla & Attention)
-│   │   └── seq2seq.py             # Seq2Seq orchestrator + scheduled teacher forcing
+│   │   ├── decoder.py             # Unified recurrent decoder (Vanilla & Attention)
+│   │   ├── seq2seq.py             # Recurrent Seq2Seq orchestrator + unified decode interface
+│   │   ├── transformer.py         # From-scratch Encoder-Decoder Transformer (RMSNorm, SwiGLU, Sinusoidal/RoPE, KV-cache)
+│   │   └── xlstm.py               # From-scratch pure-PyTorch xLSTM (sLSTM + parallel/O(1)-recurrent mLSTM)
 │   └── utils/
-│       ├── beam_search.py         # True Beam Search decoding with length normalization
-│       ├── metrics.py             # Exact word accuracy, CER, and phonetic error classifier
+│       ├── beam_search.py         # Unified Beam Search with length normalization across all 4 families
+│       ├── metrics.py             # Exact word accuracy, CER, length-bucketed accuracy & phonetic error analysis
 │       └── visualization.py       # Matplotlib attention heatmaps & 3x3 test grids
-├── train.py                       # Modular CLI training & sweep runner
-├── test.py                        # Test evaluation, CSV export, & heatmap generator
+├── train.py                       # Unified CLI trainer (bf16, warmup+cosine LR, --resume checkpoints)
+├── test.py                        # Batched Greedy & Beam Search evaluation, CSV/JSON export, & heatmaps
+├── benchmark.py                   # Parameter-matched 4-architecture (+ ablations) benchmark & chart generator
+├── run_benchmark.sh               # One-command tmux/ROCm/CUDA benchmark launcher
 ├── sweep.py                       # W&B Bayesian Sweep orchestrator (Q2 & Q5)
+├── tests/smoke_test.py            # Mathematical equivalence (mLSTM/sLSTM/KV-cache) & shape verification
 ├── kaggle_runner.ipynb            # Kaggle master runner notebook
 ├── requirements.txt               # Dependencies
 └── archive/                       # Archived legacy scripts & past iterations
@@ -191,3 +197,34 @@ The test script automatically classifies prediction errors into phonetic categor
 2. **Nasalization:** Anusvara (`ं`) misplacement.
 3. **Schwa Deletion:** Handling implicit vs. explicit final vowels (`a` ending).
 4. **Attention vs. Vanilla:** Attention eliminates the long-distance information bottleneck, correctly generating multisyllabic endings (e.g. `ghumakkadi` $\to$ `घुमक्कड़ी`).
+
+---
+
+## 🏆 Full Architectural Benchmark (LSTM → Attention → Transformer → xLSTM)
+
+This repository includes parameter-matched (~2M params) pure-PyTorch implementations of four eras of sequence modeling, compatible with both **NVIDIA CUDA** and **AMD ROCm (`bf16`)**:
+
+1. **Vanilla BiLSTM Seq2Seq (2014)** — fixed context vector baseline
+2. **BiLSTM + Bahdanau Attention (2015)** — dynamic additive alignment
+3. **From-Scratch Encoder-Decoder Transformer (2017+)** — Pre-LN RMSNorm, SwiGLU FFN, Sinusoidal / RoPE positional encoding, KV-cached autoregressive decoding
+4. **From-Scratch xLSTM (2024)** — sLSTM (exponential gating + log-space stabilizer) & mLSTM (matrix memory with mathematically equivalent parallel training and $O(1)$ recurrent inference)
+
+### Quick Verification & One-Command Benchmark (CUDA or AMD ROCm)
+
+```bash
+# 1. Verify math equivalence (mLSTM parallel==recurrent, Transformer KV-cache==parallel) & shapes
+python tests/smoke_test.py
+
+# 2. Run inside tmux so disconnects never kill training
+tmux new -s bench
+bash run_benchmark.sh
+
+# 3. Optional: Run a harder 5-language multilingual Indic benchmark (Aksharantar)
+python benchmark.py \
+  --dataset_type aksharantar \
+  --languages hin,mar,guj,ben,tam \
+  --epochs 12 \
+  --batch_size 256 \
+  --beam_width 3 \
+  --output_dir results_multilingual
+```
