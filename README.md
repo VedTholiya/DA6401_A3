@@ -202,20 +202,42 @@ The test script automatically classifies prediction errors into phonetic categor
 
 ## 🏆 Full Architectural Benchmark (LSTM → Attention → Transformer → xLSTM)
 
-This repository includes parameter-matched (~2M params) pure-PyTorch implementations of four eras of sequence modeling, compatible with both **NVIDIA CUDA** and **AMD ROCm (`bf16`)**:
+This repository includes parameter-matched (~2.4M–4.3M params) pure-PyTorch implementations of four eras of sequence modeling, benchmarked on **Dakshina Hindi (`hi`)** using an **AMD Instinct MI300X (192 GB, ROCm `bf16`)**:
 
 1. **Vanilla BiLSTM Seq2Seq (2014)** — fixed context vector baseline
 2. **BiLSTM + Bahdanau Attention (2015)** — dynamic additive alignment
-3. **From-Scratch Encoder-Decoder Transformer (2017+)** — Pre-LN RMSNorm, SwiGLU FFN, Sinusoidal / RoPE positional encoding, KV-cached autoregressive decoding
-4. **From-Scratch xLSTM (2024)** — sLSTM (exponential gating + log-space stabilizer) & mLSTM (matrix memory with mathematically equivalent parallel training and $O(1)$ recurrent inference)
+3. **From-Scratch Encoder-Decoder Transformer (2017+)** — Pre-LN RMSNorm, SwiGLU FFN, Sinusoidal vs. RoPE self-attention, KV-cached autoregressive decoding
+4. **From-Scratch xLSTM (2024)** — `sLSTM` (exponential gating + log-space stabilizer) & `mLSTM` (matrix memory with mathematically verified equivalent parallel training and $O(1)$ recurrent inference)
 
-### Quick Verification & One-Command Benchmark (CUDA or AMD ROCm)
+### Controlled Benchmark Results — Dakshina Hindi (`hi`, 4,502 Test Words)
+
+| Model | Params | Best Val Acc (%) | Greedy Test Acc (%) | Beam-3 Test Acc (%) | CER (%) | Short ($\le 5$) | Medium (6–10) | Long ($> 10$) | Avg Epoch (s) | Greedy Latency (ms/w) | Peak VRAM (MB) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Vanilla BiLSTM (2014)** | 3,581,379 | 36.19 | 36.87 | 36.23 | 19.00 | 40.25% | 36.28% | 26.16% | 10.1 | 1.439 | 276 |
+| **BiLSTM + Bahdanau Attn (2015)** | 4,345,411 | 44.54 | 42.43 | 40.32 | 15.66 | 40.80% | 42.93% | 44.73% | 14.3 | 0.587 | 507 |
+| **xLSTM Hybrid m+s (2024)** | **2,408,891** | 46.83 | 46.53 | 46.78 | 15.00 | 45.28% | 46.74% | **50.63%** | 41.6 | 0.598 | 436 |
+| **xLSTM Pure mLSTM (2024)** | 3,110,195 | 47.45 | 46.98 | 47.56 | 15.47 | 46.31% | 47.18% | 48.10% | 15.6 | 0.311 | 448 |
+| **Transformer Sinusoidal (2017+)** | 3,131,395 | 49.24 | 48.36 | 49.02 | 14.53 | 48.19% | 48.38% | 48.95% | **7.2** | **0.249** | 420 |
+| **Transformer RoPE (Modern)** | 3,131,395 | **49.82** | **49.00** | **49.76** | **14.44** | **48.66%** | **49.18%** | 48.52% | 7.7 | 0.279 | 389 |
+
+![Benchmark Comparison](results_dakshina_hi/benchmark_comparison.png)
+
+### Key Research & Systems Takeaways
+
+1. **Quantifying the Fixed-Vector Bottleneck:** `Vanilla BiLSTM` drops **−14.1%** from short words (`40.25%`) to long words (`26.16%`). Adding Bahdanau attention lifts long-word accuracy by **+18.6 points** (`44.73%`).
+2. **Transformer + RoPE Wins Overall & Efficiency:** With `3.13M` params, `Transformer RoPE` achieves the highest overall accuracy (**`49.76%`** Beam-3, **`14.44%`** CER), beating `Transformer Sinusoidal` (`49.02%`) by **+0.74%**, while running **~2× faster in training** (`7.2–7.7s/epoch`) and **5× faster in KV-cached batched inference** (`0.25–0.28 ms/word`) than classic RNNs.
+3. **xLSTM Hybrid Excels on Long-Word State Tracking:** Despite having the **fewest parameters (`2.41M`, 23% smaller than Transformer)**, `xLSTM Hybrid (mLSTM + sLSTM)` achieved the **#1 accuracy on long words (`>10` chars) at `50.63%`** — outperforming both Transformer variants (`48.95%` / `48.52%`)!
+4. **Parallel `mLSTM` vs. Sequential `sLSTM`:** Pure parallel `mLSTM` trained **2.7× faster** (`15.6s` vs `41.6s/epoch`) and inferred **1.9× faster** (`0.311` vs `0.598 ms/word`) than `Hybrid` while beating `BiLSTM + Bahdanau` by **+7.24 points** (`47.56%` vs `40.32%`) with 28% fewer parameters.
+5. **Label Smoothing × Beam Search Calibration:** Models trained with `label_smoothing=0.1` (Transformers & xLSTMs) consistently gained `+0.25%` to `+0.76%` from Beam-3, whereas uncalibrated `label_smoothing=0.0` RNN baselines slightly degraded under Beam-3.
+6. **GPU Systems Observation (Batched vs. Unbatched Decoding):** On MI300X, batched greedy decoding (`batch_size=128`) achieved `0.25 ms/word` (~1.1s for all 4,502 test words), whereas single-sample (`batch=1`) Beam-3 took `~130 ms/word` (~10 min) due to Python/ROCm kernel-launch overhead — illustrating why production inference requires batched beam search / CUDA-HIP graphs.
+
+### Quick Verification & Reproducing the Benchmark (CUDA or AMD ROCm)
 
 ```bash
 # 1. Verify math equivalence (mLSTM parallel==recurrent, Transformer KV-cache==parallel) & shapes
 python tests/smoke_test.py
 
-# 2. Run inside tmux so disconnects never kill training
+# 2. Run inside tmux / nohup so disconnects never kill training
 tmux new -s bench
 bash run_benchmark.sh
 

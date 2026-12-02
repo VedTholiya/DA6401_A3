@@ -1,0 +1,501 @@
+
+========================================================================
+BENCHMARK MODEL: Vanilla BiLSTM (2014) (01_vanilla_bilstm)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: VANILLA | Total Params: 3,581,379 (3,581,379 trainable)
+
+--- Training [01_vanilla_bilstm] (VANILLA) for 20 epochs ---
+Epoch 01/20 | Train Loss: 2.9529 | Val Loss: 1.9824 | Val Word Acc: 0.44% | Val Char Acc: 35.58% | Time: 34.9s (1267 w/s) | LR: 9.98e-04 *
+Epoch 02/20 | Train Loss: 1.5858 | Val Loss: 0.9874 | Val Word Acc: 15.01% | Val Char Acc: 56.10% | Time: 8.8s (5033 w/s) | LR: 9.85e-04 *
+Epoch 03/20 | Train Loss: 1.0677 | Val Loss: 0.7604 | Val Word Acc: 23.29% | Val Char Acc: 62.80% | Time: 8.7s (5086 w/s) | LR: 9.60e-04 *
+Epoch 04/20 | Train Loss: 0.8832 | Val Loss: 0.6674 | Val Word Acc: 28.02% | Val Char Acc: 65.95% | Time: 8.8s (5046 w/s) | LR: 9.23e-04 *
+Epoch 05/20 | Train Loss: 0.7591 | Val Loss: 0.6291 | Val Word Acc: 28.98% | Val Char Acc: 67.56% | Time: 8.8s (5052 w/s) | LR: 8.74e-04 *
+Epoch 06/20 | Train Loss: 0.6864 | Val Loss: 0.5973 | Val Word Acc: 30.40% | Val Char Acc: 68.88% | Time: 8.7s (5071 w/s) | LR: 8.16e-04 *
+Epoch 07/20 | Train Loss: 0.6258 | Val Loss: 0.5629 | Val Word Acc: 33.23% | Val Char Acc: 70.30% | Time: 8.8s (5036 w/s) | LR: 7.50e-04 *
+Epoch 08/20 | Train Loss: 0.5782 | Val Loss: 0.5721 | Val Word Acc: 33.11% | Val Char Acc: 70.81% | Time: 8.7s (5066 w/s) | LR: 6.77e-04
+Epoch 09/20 | Train Loss: 0.5246 | Val Loss: 0.5635 | Val Word Acc: 34.24% | Val Char Acc: 71.30% | Time: 8.8s (5022 w/s) | LR: 6.00e-04 *
+Epoch 10/20 | Train Loss: 0.4654 | Val Loss: 0.5595 | Val Word Acc: 34.40% | Val Char Acc: 71.50% | Time: 8.9s (4976 w/s) | LR: 5.20e-04 *
+Epoch 11/20 | Train Loss: 0.4104 | Val Loss: 0.5478 | Val Word Acc: 34.88% | Val Char Acc: 71.71% | Time: 9.0s (4933 w/s) | LR: 4.40e-04 *
+Epoch 12/20 | Train Loss: 0.3695 | Val Loss: 0.5496 | Val Word Acc: 35.27% | Val Char Acc: 71.63% | Time: 8.9s (4976 w/s) | LR: 3.61e-04 *
+Epoch 13/20 | Train Loss: 0.3309 | Val Loss: 0.5557 | Val Word Acc: 35.61% | Val Char Acc: 71.76% | Time: 9.0s (4911 w/s) | LR: 2.86e-04 *
+Epoch 14/20 | Train Loss: 0.2958 | Val Loss: 0.5490 | Val Word Acc: 35.61% | Val Char Acc: 71.95% | Time: 8.8s (5012 w/s) | LR: 2.16e-04
+Epoch 15/20 | Train Loss: 0.2742 | Val Loss: 0.5495 | Val Word Acc: 36.03% | Val Char Acc: 72.06% | Time: 8.9s (4983 w/s) | LR: 1.54e-04 *
+Epoch 16/20 | Train Loss: 0.2547 | Val Loss: 0.5518 | Val Word Acc: 35.47% | Val Char Acc: 71.93% | Time: 8.9s (4954 w/s) | LR: 1.00e-04
+Epoch 17/20 | Train Loss: 0.2396 | Val Loss: 0.5520 | Val Word Acc: 35.96% | Val Char Acc: 72.08% | Time: 8.9s (4988 w/s) | LR: 5.73e-05
+Epoch 18/20 | Train Loss: 0.2297 | Val Loss: 0.5541 | Val Word Acc: 36.19% | Val Char Acc: 72.18% | Time: 8.9s (4981 w/s) | LR: 5.00e-05 *
+Epoch 19/20 | Train Loss: 0.2270 | Val Loss: 0.5563 | Val Word Acc: 36.07% | Val Char Acc: 72.16% | Time: 8.8s (5011 w/s) | LR: 5.00e-05
+Epoch 20/20 | Train Loss: 0.2211 | Val Loss: 0.5575 | Val Word Acc: 35.89% | Val Char Acc: 72.11% | Time: 8.8s (5011 w/s) | LR: 5.00e-05
+
+Training Complete [01_vanilla_bilstm]. Best Val Word Acc: 36.19% | Checkpoint: checkpoints/bench_dakshina/01_vanilla_bilstm/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/01_vanilla_bilstm/best.pt
+Architecture: VANILLA | Params: 3,581,379 | Best Val Acc: 36.19%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 36.87% (1660/4502) | CER: 19.00% | Latency: 1.44 ms/word (695 w/s)
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 36.23% (1631/4502) | CER: 19.18% | Latency: 22.72 ms/word (44 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+
+========================================================================
+BENCHMARK MODEL: BiLSTM + Bahdanau Attn (2015) (02_attention_bilstm_bahdanau)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: ATTENTION | Total Params: 4,345,411 (4,345,411 trainable)
+
+--- Training [02_attention_bilstm_bahdanau] (ATTENTION) for 20 epochs ---
+/usr/local/lib/python3.14/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Epoch 01/20 | Train Loss: 1.8744 | Val Loss: 0.7766 | Val Word Acc: 25.15% | Val Char Acc: 64.68% | Time: 15.3s (2884 w/s) | LR: 9.98e-04 *
+Epoch 02/20 | Train Loss: 0.8049 | Val Loss: 0.5887 | Val Word Acc: 34.56% | Val Char Acc: 70.42% | Time: 14.6s (3035 w/s) | LR: 9.85e-04 *
+Epoch 03/20 | Train Loss: 0.6665 | Val Loss: 0.5558 | Val Word Acc: 35.75% | Val Char Acc: 71.81% | Time: 14.4s (3063 w/s) | LR: 9.60e-04 *
+Epoch 04/20 | Train Loss: 0.5821 | Val Loss: 0.4860 | Val Word Acc: 39.65% | Val Char Acc: 73.48% | Time: 14.2s (3109 w/s) | LR: 9.23e-04 *
+Epoch 05/20 | Train Loss: 0.5316 | Val Loss: 0.5217 | Val Word Acc: 36.87% | Val Char Acc: 73.05% | Time: 14.3s (3085 w/s) | LR: 8.74e-04
+Epoch 06/20 | Train Loss: 0.4932 | Val Loss: 0.4807 | Val Word Acc: 41.40% | Val Char Acc: 74.61% | Time: 14.1s (3145 w/s) | LR: 8.16e-04 *
+Epoch 07/20 | Train Loss: 0.4610 | Val Loss: 0.4638 | Val Word Acc: 42.61% | Val Char Acc: 76.07% | Time: 14.3s (3092 w/s) | LR: 7.50e-04 *
+Epoch 08/20 | Train Loss: 0.4188 | Val Loss: 0.4639 | Val Word Acc: 43.07% | Val Char Acc: 76.04% | Time: 14.1s (3129 w/s) | LR: 6.77e-04 *
+Epoch 09/20 | Train Loss: 0.3880 | Val Loss: 0.4859 | Val Word Acc: 42.50% | Val Char Acc: 76.25% | Time: 14.1s (3136 w/s) | LR: 6.00e-04
+Epoch 10/20 | Train Loss: 0.3444 | Val Loss: 0.4966 | Val Word Acc: 41.30% | Val Char Acc: 75.88% | Time: 14.0s (3156 w/s) | LR: 5.20e-04
+Epoch 11/20 | Train Loss: 0.3058 | Val Loss: 0.4804 | Val Word Acc: 42.98% | Val Char Acc: 76.32% | Time: 14.4s (3078 w/s) | LR: 4.40e-04
+Epoch 12/20 | Train Loss: 0.2709 | Val Loss: 0.4895 | Val Word Acc: 42.54% | Val Char Acc: 76.28% | Time: 14.2s (3102 w/s) | LR: 3.61e-04
+Epoch 13/20 | Train Loss: 0.2420 | Val Loss: 0.4845 | Val Word Acc: 43.16% | Val Char Acc: 76.53% | Time: 14.3s (3082 w/s) | LR: 2.86e-04 *
+Epoch 14/20 | Train Loss: 0.2213 | Val Loss: 0.4978 | Val Word Acc: 43.53% | Val Char Acc: 76.76% | Time: 14.4s (3069 w/s) | LR: 2.16e-04 *
+Epoch 15/20 | Train Loss: 0.1985 | Val Loss: 0.5033 | Val Word Acc: 44.13% | Val Char Acc: 76.78% | Time: 14.4s (3072 w/s) | LR: 1.54e-04 *
+Epoch 16/20 | Train Loss: 0.1828 | Val Loss: 0.5087 | Val Word Acc: 44.06% | Val Char Acc: 76.80% | Time: 14.4s (3064 w/s) | LR: 1.00e-04
+Epoch 17/20 | Train Loss: 0.1707 | Val Loss: 0.5103 | Val Word Acc: 44.13% | Val Char Acc: 76.94% | Time: 14.3s (3081 w/s) | LR: 5.73e-05
+Epoch 18/20 | Train Loss: 0.1634 | Val Loss: 0.5191 | Val Word Acc: 44.29% | Val Char Acc: 76.79% | Time: 14.3s (3094 w/s) | LR: 5.00e-05 *
+Epoch 19/20 | Train Loss: 0.1603 | Val Loss: 0.5213 | Val Word Acc: 44.54% | Val Char Acc: 76.86% | Time: 14.4s (3075 w/s) | LR: 5.00e-05 *
+Epoch 20/20 | Train Loss: 0.1562 | Val Loss: 0.5223 | Val Word Acc: 44.19% | Val Char Acc: 76.87% | Time: 14.3s (3087 w/s) | LR: 5.00e-05
+
+Training Complete [02_attention_bilstm_bahdanau]. Best Val Word Acc: 44.54% | Checkpoint: checkpoints/bench_dakshina/02_attention_bilstm_bahdanau/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/02_attention_bilstm_bahdanau/best.pt
+Architecture: ATTENTION | Params: 4,345,411 | Best Val Acc: 44.54%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 42.43% (1910/4502) | CER: 15.66% | Latency: 0.59 ms/word (1705 w/s)
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2310 (\N{DEVANAGARI LETTER AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2310 (\N{DEVANAGARI LETTER AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+Attention grid saved to results_dakshina_hi/02_attention_bilstm_bahdanau/attention_grid_3x3.png
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 40.32% (1815/4502) | CER: 16.58% | Latency: 33.97 ms/word (29 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+
+========================================================================
+BENCHMARK MODEL: Transformer Sinusoidal (2017+) (03_transformer_sinusoidal)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: TRANSFORMER | Total Params: 3,131,395 (3,131,395 trainable)
+
+--- Training [03_transformer_sinusoidal] (TRANSFORMER) for 20 epochs ---
+Epoch 01/20 | Train Loss: 2.2533 | Val Loss: 0.6855 | Val Word Acc: 21.00% | Val Char Acc: 61.86% | Time: 7.2s (6172 w/s) | LR: 1.00e-03 *
+Epoch 02/20 | Train Loss: 1.3232 | Val Loss: 0.5352 | Val Word Acc: 31.51% | Val Char Acc: 68.32% | Time: 7.1s (6199 w/s) | LR: 1.50e-03 *
+Epoch 03/20 | Train Loss: 1.1788 | Val Loss: 0.4705 | Val Word Acc: 36.69% | Val Char Acc: 69.79% | Time: 7.2s (6157 w/s) | LR: 1.48e-03 *
+Epoch 04/20 | Train Loss: 1.1173 | Val Loss: 0.4510 | Val Word Acc: 39.44% | Val Char Acc: 72.09% | Time: 7.1s (6265 w/s) | LR: 1.43e-03 *
+Epoch 05/20 | Train Loss: 1.0834 | Val Loss: 0.4399 | Val Word Acc: 39.93% | Val Char Acc: 72.25% | Time: 7.1s (6211 w/s) | LR: 1.37e-03 *
+Epoch 06/20 | Train Loss: 1.0576 | Val Loss: 0.4173 | Val Word Acc: 42.79% | Val Char Acc: 73.74% | Time: 7.3s (6072 w/s) | LR: 1.29e-03 *
+Epoch 07/20 | Train Loss: 1.0387 | Val Loss: 0.4163 | Val Word Acc: 43.02% | Val Char Acc: 73.82% | Time: 7.5s (5933 w/s) | LR: 1.20e-03 *
+Epoch 08/20 | Train Loss: 1.0203 | Val Loss: 0.4044 | Val Word Acc: 44.17% | Val Char Acc: 74.66% | Time: 7.2s (6147 w/s) | LR: 1.09e-03 *
+Epoch 09/20 | Train Loss: 1.0042 | Val Loss: 0.4010 | Val Word Acc: 44.79% | Val Char Acc: 75.11% | Time: 7.1s (6225 w/s) | LR: 9.70e-04 *
+Epoch 10/20 | Train Loss: 0.9898 | Val Loss: 0.3962 | Val Word Acc: 44.81% | Val Char Acc: 75.49% | Time: 7.0s (6286 w/s) | LR: 8.45e-04 *
+Epoch 11/20 | Train Loss: 0.9743 | Val Loss: 0.3873 | Val Word Acc: 46.60% | Val Char Acc: 75.97% | Time: 7.1s (6229 w/s) | LR: 7.18e-04 *
+Epoch 12/20 | Train Loss: 0.9614 | Val Loss: 0.3834 | Val Word Acc: 47.27% | Val Char Acc: 76.23% | Time: 7.2s (6106 w/s) | LR: 5.92e-04 *
+Epoch 13/20 | Train Loss: 0.9484 | Val Loss: 0.3829 | Val Word Acc: 46.65% | Val Char Acc: 76.02% | Time: 7.2s (6138 w/s) | LR: 4.70e-04
+Epoch 14/20 | Train Loss: 0.9379 | Val Loss: 0.3810 | Val Word Acc: 48.99% | Val Char Acc: 76.88% | Time: 7.0s (6322 w/s) | LR: 3.57e-04 *
+Epoch 15/20 | Train Loss: 0.9270 | Val Loss: 0.3786 | Val Word Acc: 48.90% | Val Char Acc: 77.12% | Time: 7.2s (6147 w/s) | LR: 2.54e-04
+Epoch 16/20 | Train Loss: 0.9185 | Val Loss: 0.3760 | Val Word Acc: 48.74% | Val Char Acc: 77.21% | Time: 7.3s (6040 w/s) | LR: 1.66e-04
+Epoch 17/20 | Train Loss: 0.9112 | Val Loss: 0.3778 | Val Word Acc: 48.78% | Val Char Acc: 77.34% | Time: 7.3s (6077 w/s) | LR: 9.52e-05
+Epoch 18/20 | Train Loss: 0.9066 | Val Loss: 0.3775 | Val Word Acc: 48.85% | Val Char Acc: 77.24% | Time: 7.3s (6076 w/s) | LR: 7.50e-05
+Epoch 19/20 | Train Loss: 0.9055 | Val Loss: 0.3768 | Val Word Acc: 48.69% | Val Char Acc: 77.04% | Time: 7.2s (6175 w/s) | LR: 7.50e-05
+Epoch 20/20 | Train Loss: 0.9030 | Val Loss: 0.3791 | Val Word Acc: 49.24% | Val Char Acc: 77.41% | Time: 7.1s (6252 w/s) | LR: 7.50e-05 *
+
+Training Complete [03_transformer_sinusoidal]. Best Val Word Acc: 49.24% | Checkpoint: checkpoints/bench_dakshina/03_transformer_sinusoidal/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/03_transformer_sinusoidal/best.pt
+Architecture: TRANSFORMER | Params: 3,131,395 | Best Val Acc: 49.24%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 48.36% (2177/4502) | CER: 14.53% | Latency: 0.25 ms/word (4015 w/s)
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+Attention grid saved to results_dakshina_hi/03_transformer_sinusoidal/attention_grid_3x3.png
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 49.02% (2207/4502) | CER: 14.35% | Latency: 130.20 ms/word (8 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+
+========================================================================
+BENCHMARK MODEL: xLSTM Hybrid m+s (2024) (04_xlstm_hybrid)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: XLSTM | Total Params: 2,408,891 (2,408,891 trainable)
+
+--- Training [04_xlstm_hybrid] (XLSTM) for 20 epochs ---
+Epoch 01/20 | Train Loss: 2.2410 | Val Loss: 0.6362 | Val Word Acc: 27.88% | Val Char Acc: 64.00% | Time: 64.5s (685 w/s) | LR: 1.00e-03 *
+Epoch 02/20 | Train Loss: 1.2082 | Val Loss: 0.5070 | Val Word Acc: 34.08% | Val Char Acc: 68.20% | Time: 40.4s (1094 w/s) | LR: 1.50e-03 *
+Epoch 03/20 | Train Loss: 1.1210 | Val Loss: 0.4600 | Val Word Acc: 39.12% | Val Char Acc: 71.74% | Time: 41.5s (1066 w/s) | LR: 1.48e-03 *
+Epoch 04/20 | Train Loss: 1.0785 | Val Loss: 0.4452 | Val Word Acc: 41.17% | Val Char Acc: 73.10% | Time: 41.3s (1071 w/s) | LR: 1.43e-03 *
+Epoch 05/20 | Train Loss: 1.0495 | Val Loss: 0.4345 | Val Word Acc: 42.29% | Val Char Acc: 73.79% | Time: 40.7s (1086 w/s) | LR: 1.37e-03 *
+Epoch 06/20 | Train Loss: 1.0259 | Val Loss: 0.4245 | Val Word Acc: 43.41% | Val Char Acc: 74.26% | Time: 40.3s (1097 w/s) | LR: 1.29e-03 *
+Epoch 07/20 | Train Loss: 1.0060 | Val Loss: 0.4130 | Val Word Acc: 44.13% | Val Char Acc: 74.99% | Time: 40.1s (1102 w/s) | LR: 1.20e-03 *
+Epoch 08/20 | Train Loss: 0.9850 | Val Loss: 0.4077 | Val Word Acc: 44.86% | Val Char Acc: 75.50% | Time: 40.0s (1105 w/s) | LR: 1.09e-03 *
+Epoch 09/20 | Train Loss: 0.9691 | Val Loss: 0.4109 | Val Word Acc: 44.36% | Val Char Acc: 75.61% | Time: 40.5s (1092 w/s) | LR: 9.70e-04
+Epoch 10/20 | Train Loss: 0.9522 | Val Loss: 0.4079 | Val Word Acc: 45.46% | Val Char Acc: 75.37% | Time: 40.1s (1102 w/s) | LR: 8.45e-04 *
+Epoch 11/20 | Train Loss: 0.9422 | Val Loss: 0.4040 | Val Word Acc: 45.46% | Val Char Acc: 75.66% | Time: 40.1s (1101 w/s) | LR: 7.18e-04
+Epoch 12/20 | Train Loss: 0.9283 | Val Loss: 0.4061 | Val Word Acc: 46.19% | Val Char Acc: 76.46% | Time: 39.9s (1109 w/s) | LR: 5.92e-04 *
+Epoch 13/20 | Train Loss: 0.9145 | Val Loss: 0.4018 | Val Word Acc: 45.98% | Val Char Acc: 75.88% | Time: 40.4s (1094 w/s) | LR: 4.70e-04
+Epoch 14/20 | Train Loss: 0.9019 | Val Loss: 0.4051 | Val Word Acc: 45.85% | Val Char Acc: 76.45% | Time: 40.2s (1099 w/s) | LR: 3.57e-04
+Epoch 15/20 | Train Loss: 0.8912 | Val Loss: 0.4028 | Val Word Acc: 46.83% | Val Char Acc: 76.53% | Time: 40.1s (1104 w/s) | LR: 2.54e-04 *
+Epoch 16/20 | Train Loss: 0.8836 | Val Loss: 0.4044 | Val Word Acc: 46.42% | Val Char Acc: 76.29% | Time: 40.1s (1101 w/s) | LR: 1.66e-04
+Epoch 17/20 | Train Loss: 0.8766 | Val Loss: 0.4059 | Val Word Acc: 46.49% | Val Char Acc: 76.36% | Time: 41.4s (1067 w/s) | LR: 9.52e-05
+Epoch 18/20 | Train Loss: 0.8722 | Val Loss: 0.4074 | Val Word Acc: 46.58% | Val Char Acc: 76.52% | Time: 40.0s (1106 w/s) | LR: 7.50e-05
+Epoch 19/20 | Train Loss: 0.8699 | Val Loss: 0.4076 | Val Word Acc: 46.31% | Val Char Acc: 76.65% | Time: 39.8s (1111 w/s) | LR: 7.50e-05
+Epoch 20/20 | Train Loss: 0.8693 | Val Loss: 0.4102 | Val Word Acc: 46.74% | Val Char Acc: 76.50% | Time: 40.3s (1098 w/s) | LR: 7.50e-05
+
+Training Complete [04_xlstm_hybrid]. Best Val Word Acc: 46.83% | Checkpoint: checkpoints/bench_dakshina/04_xlstm_hybrid/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/04_xlstm_hybrid/best.pt
+Architecture: XLSTM | Params: 2,408,891 | Best Val Acc: 46.83%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 46.53% (2095/4502) | CER: 15.00% | Latency: 0.60 ms/word (1672 w/s)
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+Attention grid saved to results_dakshina_hi/04_xlstm_hybrid/attention_grid_3x3.png
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 46.78% (2106/4502) | CER: 14.82% | Latency: 125.32 ms/word (8 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+
+========================================================================
+BENCHMARK MODEL: Transformer RoPE (Modern) (05_transformer_rope)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: TRANSFORMER | Total Params: 3,131,395 (3,131,395 trainable)
+
+--- Training [05_transformer_rope] (TRANSFORMER) for 20 epochs ---
+Epoch 01/20 | Train Loss: 2.2006 | Val Loss: 0.5834 | Val Word Acc: 28.22% | Val Char Acc: 65.21% | Time: 7.6s (5845 w/s) | LR: 1.00e-03 *
+Epoch 02/20 | Train Loss: 1.2169 | Val Loss: 0.4827 | Val Word Acc: 35.43% | Val Char Acc: 69.29% | Time: 7.6s (5824 w/s) | LR: 1.50e-03 *
+Epoch 03/20 | Train Loss: 1.1207 | Val Loss: 0.4483 | Val Word Acc: 37.52% | Val Char Acc: 70.30% | Time: 7.7s (5770 w/s) | LR: 1.48e-03 *
+Epoch 04/20 | Train Loss: 1.0817 | Val Loss: 0.4288 | Val Word Acc: 41.69% | Val Char Acc: 73.24% | Time: 7.6s (5823 w/s) | LR: 1.43e-03 *
+Epoch 05/20 | Train Loss: 1.0556 | Val Loss: 0.4248 | Val Word Acc: 42.01% | Val Char Acc: 73.40% | Time: 7.8s (5697 w/s) | LR: 1.37e-03 *
+Epoch 06/20 | Train Loss: 1.0363 | Val Loss: 0.4059 | Val Word Acc: 44.38% | Val Char Acc: 74.61% | Time: 7.7s (5723 w/s) | LR: 1.29e-03 *
+Epoch 07/20 | Train Loss: 1.0186 | Val Loss: 0.4064 | Val Word Acc: 43.53% | Val Char Acc: 74.42% | Time: 7.7s (5753 w/s) | LR: 1.20e-03
+Epoch 08/20 | Train Loss: 1.0035 | Val Loss: 0.3967 | Val Word Acc: 45.89% | Val Char Acc: 75.14% | Time: 8.1s (5428 w/s) | LR: 1.09e-03 *
+Epoch 09/20 | Train Loss: 0.9900 | Val Loss: 0.3922 | Val Word Acc: 45.50% | Val Char Acc: 75.68% | Time: 7.7s (5752 w/s) | LR: 9.70e-04
+Epoch 10/20 | Train Loss: 0.9754 | Val Loss: 0.3866 | Val Word Acc: 46.65% | Val Char Acc: 75.98% | Time: 7.6s (5795 w/s) | LR: 8.45e-04 *
+Epoch 11/20 | Train Loss: 0.9606 | Val Loss: 0.3755 | Val Word Acc: 47.77% | Val Char Acc: 76.67% | Time: 7.6s (5792 w/s) | LR: 7.18e-04 *
+Epoch 12/20 | Train Loss: 0.9474 | Val Loss: 0.3782 | Val Word Acc: 48.12% | Val Char Acc: 77.07% | Time: 7.8s (5668 w/s) | LR: 5.92e-04 *
+Epoch 13/20 | Train Loss: 0.9362 | Val Loss: 0.3765 | Val Word Acc: 48.16% | Val Char Acc: 77.33% | Time: 7.8s (5666 w/s) | LR: 4.70e-04 *
+Epoch 14/20 | Train Loss: 0.9244 | Val Loss: 0.3722 | Val Word Acc: 49.82% | Val Char Acc: 77.87% | Time: 7.8s (5674 w/s) | LR: 3.57e-04 *
+Epoch 15/20 | Train Loss: 0.9148 | Val Loss: 0.3716 | Val Word Acc: 47.87% | Val Char Acc: 77.26% | Time: 7.7s (5752 w/s) | LR: 2.54e-04
+Epoch 16/20 | Train Loss: 0.9060 | Val Loss: 0.3712 | Val Word Acc: 48.88% | Val Char Acc: 77.45% | Time: 7.8s (5659 w/s) | LR: 1.66e-04
+Epoch 17/20 | Train Loss: 0.8992 | Val Loss: 0.3713 | Val Word Acc: 48.72% | Val Char Acc: 77.62% | Time: 7.7s (5744 w/s) | LR: 9.52e-05
+Epoch 18/20 | Train Loss: 0.8954 | Val Loss: 0.3715 | Val Word Acc: 48.67% | Val Char Acc: 77.50% | Time: 7.9s (5618 w/s) | LR: 7.50e-05
+Epoch 19/20 | Train Loss: 0.8932 | Val Loss: 0.3700 | Val Word Acc: 49.04% | Val Char Acc: 77.82% | Time: 8.1s (5466 w/s) | LR: 7.50e-05
+Epoch 20/20 | Train Loss: 0.8915 | Val Loss: 0.3717 | Val Word Acc: 48.60% | Val Char Acc: 77.60% | Time: 7.7s (5770 w/s) | LR: 7.50e-05
+
+Training Complete [05_transformer_rope]. Best Val Word Acc: 49.82% | Checkpoint: checkpoints/bench_dakshina/05_transformer_rope/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/05_transformer_rope/best.pt
+Architecture: TRANSFORMER | Params: 3,131,395 | Best Val Acc: 49.82%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 49.00% (2206/4502) | CER: 14.44% | Latency: 0.28 ms/word (3582 w/s)
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2375 (\N{DEVANAGARI VOWEL SIGN E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2319 (\N{DEVANAGARI LETTER E}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2375 (\N{DEVANAGARI VOWEL SIGN E}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+Attention grid saved to results_dakshina_hi/05_transformer_rope/attention_grid_3x3.png
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 49.76% (2240/4502) | CER: 14.14% | Latency: 155.80 ms/word (6 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+
+========================================================================
+BENCHMARK MODEL: xLSTM Pure mLSTM (2024) (06_xlstm_mlstm_pure)
+========================================================================
+Using device: cuda (AMD Instinct MI300X VF) | bf16=True
+Dataset: dakshina | Train=44204 | Dev=4358 | SrcVocab=30 | TgtVocab=67
+Built architecture: XLSTM | Total Params: 3,110,195 (3,110,195 trainable)
+
+--- Training [06_xlstm_mlstm_pure] (XLSTM) for 20 epochs ---
+Epoch 01/20 | Train Loss: 2.2280 | Val Loss: 0.6481 | Val Word Acc: 27.31% | Val Char Acc: 63.86% | Time: 15.4s (2878 w/s) | LR: 1.00e-03 *
+Epoch 02/20 | Train Loss: 1.2330 | Val Loss: 0.5412 | Val Word Acc: 32.29% | Val Char Acc: 67.33% | Time: 15.9s (2785 w/s) | LR: 1.50e-03 *
+Epoch 03/20 | Train Loss: 1.1509 | Val Loss: 0.4911 | Val Word Acc: 37.38% | Val Char Acc: 70.26% | Time: 15.8s (2799 w/s) | LR: 1.48e-03 *
+Epoch 04/20 | Train Loss: 1.0965 | Val Loss: 0.4633 | Val Word Acc: 39.26% | Val Char Acc: 71.34% | Time: 16.0s (2765 w/s) | LR: 1.43e-03 *
+Epoch 05/20 | Train Loss: 1.0704 | Val Loss: 0.4539 | Val Word Acc: 39.47% | Val Char Acc: 72.08% | Time: 15.4s (2871 w/s) | LR: 1.37e-03 *
+Epoch 06/20 | Train Loss: 1.0441 | Val Loss: 0.4337 | Val Word Acc: 42.86% | Val Char Acc: 74.36% | Time: 15.4s (2877 w/s) | LR: 1.29e-03 *
+Epoch 07/20 | Train Loss: 1.0237 | Val Loss: 0.4292 | Val Word Acc: 43.02% | Val Char Acc: 74.25% | Time: 15.7s (2809 w/s) | LR: 1.20e-03 *
+Epoch 08/20 | Train Loss: 1.0092 | Val Loss: 0.4255 | Val Word Acc: 44.70% | Val Char Acc: 75.07% | Time: 15.9s (2779 w/s) | LR: 1.09e-03 *
+Epoch 09/20 | Train Loss: 0.9913 | Val Loss: 0.4166 | Val Word Acc: 44.15% | Val Char Acc: 74.96% | Time: 15.9s (2787 w/s) | LR: 9.70e-04
+Epoch 10/20 | Train Loss: 0.9763 | Val Loss: 0.4152 | Val Word Acc: 43.94% | Val Char Acc: 75.16% | Time: 16.2s (2735 w/s) | LR: 8.45e-04
+Epoch 11/20 | Train Loss: 0.9631 | Val Loss: 0.4076 | Val Word Acc: 45.75% | Val Char Acc: 76.30% | Time: 15.9s (2786 w/s) | LR: 7.18e-04 *
+Epoch 12/20 | Train Loss: 0.9468 | Val Loss: 0.4138 | Val Word Acc: 45.48% | Val Char Acc: 76.04% | Time: 15.2s (2899 w/s) | LR: 5.92e-04
+Epoch 13/20 | Train Loss: 0.9339 | Val Loss: 0.4040 | Val Word Acc: 46.21% | Val Char Acc: 75.97% | Time: 15.4s (2876 w/s) | LR: 4.70e-04 *
+Epoch 14/20 | Train Loss: 0.9225 | Val Loss: 0.4025 | Val Word Acc: 47.02% | Val Char Acc: 76.84% | Time: 15.3s (2885 w/s) | LR: 3.57e-04 *
+Epoch 15/20 | Train Loss: 0.9108 | Val Loss: 0.4047 | Val Word Acc: 47.45% | Val Char Acc: 76.93% | Time: 15.7s (2823 w/s) | LR: 2.54e-04 *
+Epoch 16/20 | Train Loss: 0.9010 | Val Loss: 0.4079 | Val Word Acc: 47.18% | Val Char Acc: 76.83% | Time: 15.1s (2923 w/s) | LR: 1.66e-04
+Epoch 17/20 | Train Loss: 0.8943 | Val Loss: 0.4078 | Val Word Acc: 46.47% | Val Char Acc: 76.48% | Time: 15.3s (2891 w/s) | LR: 9.52e-05
+Epoch 18/20 | Train Loss: 0.8890 | Val Loss: 0.4062 | Val Word Acc: 47.15% | Val Char Acc: 76.72% | Time: 15.7s (2811 w/s) | LR: 7.50e-05
+Epoch 19/20 | Train Loss: 0.8870 | Val Loss: 0.4085 | Val Word Acc: 47.11% | Val Char Acc: 76.92% | Time: 15.3s (2894 w/s) | LR: 7.50e-05
+Epoch 20/20 | Train Loss: 0.8853 | Val Loss: 0.4093 | Val Word Acc: 47.29% | Val Char Acc: 76.90% | Time: 15.3s (2889 w/s) | LR: 7.50e-05
+
+Training Complete [06_xlstm_mlstm_pure]. Best Val Word Acc: 47.45% | Checkpoint: checkpoints/bench_dakshina/06_xlstm_mlstm_pure/best.pt
+Loaded checkpoint: checkpoints/bench_dakshina/06_xlstm_mlstm_pure/best.pt
+Architecture: XLSTM | Params: 3,110,195 | Best Val Acc: 47.45%
+
+Evaluating on 4502 test samples (Beam Width=1)...
+--> Test Word Acc: 46.98% (2115/4502) | CER: 15.47% | Latency: 0.31 ms/word (3214 w/s)
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:80: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2309 (\N{DEVANAGARI LETTER A}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2306 (\N{DEVANAGARI SIGN ANUSVARA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2325 (\N{DEVANAGARI LETTER KA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2366 (\N{DEVANAGARI VOWEL SIGN AA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2367 (\N{DEVANAGARI VOWEL SIGN I}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2340 (\N{DEVANAGARI LETTER TA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2344 (\N{DEVANAGARI LETTER NA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2379 (\N{DEVANAGARI VOWEL SIGN O}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2326 (\N{DEVANAGARI LETTER KHA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2327 (\N{DEVANAGARI LETTER GA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+/root/DA6401_A3/src/utils/visualization.py:83: UserWarning: Glyph 2352 (\N{DEVANAGARI LETTER RA}) missing from font(s) DejaVu Sans.
+  plt.savefig(save_path, dpi=300, bbox_inches='tight')
+Attention grid saved to results_dakshina_hi/06_xlstm_mlstm_pure/attention_grid_3x3.png
+
+Evaluating on 4502 test samples (Beam Width=3)...
+--> Test Word Acc: 47.56% (2141/4502) | CER: 15.01% | Latency: 125.43 ms/word (8 w/s)
+Saved markdown benchmark report to results_dakshina_hi/benchmark_summary.md
+Saved benchmark comparison chart to results_dakshina_hi/benchmark_comparison.png
+
+=== FINAL BENCHMARK SUMMARY ===
+                         Model                          Run        Arch  Params  Best_Val_Acc_%  Greedy_Acc_%  Beam3_Acc_%     CER_%  Mean_Edit_Dist  Short_Acc_%  Medium_Acc_%  Long_Acc_%  Avg_Epoch_s  Greedy_Latency_ms  Peak_VRAM_MB
+         Vanilla BiLSTM (2014)            01_vanilla_bilstm     vanilla 3581379           36.19     36.872501    36.228343 19.000454        1.116393    40.251572     36.284664   26.160338        10.13              1.439         276.2
+ BiLSTM + Bahdanau Attn (2015) 02_attention_bilstm_bahdanau   attention 4345411           44.54     42.425589    40.315415 15.658551        0.920036    40.801887     42.933512   44.725738        14.35              0.587         506.8
+Transformer Sinusoidal (2017+)    03_transformer_sinusoidal transformer 3131395           49.24     48.356286    49.022657 14.528202        0.853621    48.191824     48.379552   48.945148         7.18              0.249         419.8
+       xLSTM Hybrid m+s (2024)              04_xlstm_hybrid       xlstm 2408891           46.83     46.534873    46.779209 15.000756        0.881386    45.283019     46.742399   50.632911        41.58              0.598         436.2
+     Transformer RoPE (Modern)          05_transformer_rope transformer 3131395           49.82     49.000444    49.755664 14.437472        0.848290    48.663522     49.181423   48.523207         7.74              0.279         389.1
+       xLSTM Pure mLSTM (2024)          06_xlstm_mlstm_pure       xlstm 3110195           47.45     46.979120    47.556641 15.465749        0.908707    46.305031     47.176746   48.101266        15.58              0.311         448.5
